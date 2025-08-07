@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Snake Game</title>
     <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#1e3c72">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
     
@@ -20,6 +23,17 @@
             <div class="play-board"></div>
             <div class="controls">
                 <p>DERECHOS AUTOR ALLAN</p>
+                <!-- Controles táctiles para móvil -->
+                <div class="mobile-controls">
+                    <div class="control-row">
+                        <button id="upBtn" class="control-btn up-btn">▲</button>
+                    </div>
+                    <div class="control-row">
+                        <button id="leftBtn" class="control-btn left-btn">◀</button>
+                        <button id="downBtn" class="control-btn down-btn">▼</button>
+                        <button id="rightBtn" class="control-btn right-btn">▶</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

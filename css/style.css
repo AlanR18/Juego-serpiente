@@ -10,9 +10,10 @@ body{
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    background: linear-gradient(135deg, #1e3c72, #2a5298);;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
     position: relative;
     overflow: hidden;
+    touch-action: manipulation; /* Optimización para táctil */
 }
 
 /* Canvas para las partículas */
@@ -31,32 +32,35 @@ body{
     text-align: center;
     z-index: 1;
     position: relative;
+    width: 100%;
+    padding: 10px;
 }
 
 .game-container h1 {
     color: #bdc9db;
-    font-size: 2.5rem;
-    margin-bottom: 20px;
+    font-size: clamp(1.5rem, 4vw, 2.5rem); /* Responsive font size */
+    margin-bottom: 15px;
     text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
 .wraper{
-    width: 65vmin;
-    height: 70vmin;
+    width: min(95vw, 65vmin); /* Se adapta mejor a móviles */
+    height: auto; /* Altura automática para móvil */
+    min-height: 60vh;
     display: flex;
-    overflow: hidden;
     flex-direction: column;
     border-radius: 10px;
     background: #101318;
     box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     border: 2px solid #2a3441;
+    margin: 0 auto;
 }
 
 .game-details{
     color: #b8c6dc;
-    font-size: 1.2rem;
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
     font-weight: 500;
-    padding: 20px 27px;
+    padding: 15px 20px;
     display: flex;
     justify-content: space-between;
     background: #1a1f26;
@@ -65,10 +69,11 @@ body{
 
 .play-board{
     width: 100%;
-    height: 100%;
+    aspect-ratio: 1; /* Mantiene proporción cuadrada */
     background: #212837;
     display: grid;
     grid-template: repeat(30, 1fr) / repeat(30, 1fr);
+    max-height: 60vh; /* Límite de altura en móvil */
 }
 
 .play-board .food{
@@ -92,5 +97,144 @@ body{
 }
 
 .controls p {
-    margin: 0;
+    margin: 0 0 15px 0;
+}
+
+/* Controles móviles */
+.mobile-controls {
+    display: none; /* Oculto por defecto */
+    gap: 8px;
+}
+
+.control-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.control-btn {
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #2a3441, #1a1f26);
+    color: #60cbff;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 1px 2px rgba(255,255,255,0.1);
+    transition: all 0.15s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.control-btn:active {
+    background: linear-gradient(145deg, #1a1f26, #2a3441);
+    box-shadow: 
+        0 2px 4px rgba(0,0,0,0.4),
+        inset 0 2px 4px rgba(0,0,0,0.2);
+    transform: translateY(1px);
+}
+
+.control-btn:hover {
+    color: #ff003d;
+    box-shadow: 
+        0 6px 12px rgba(0,0,0,0.4),
+        inset 0 1px 2px rgba(255,255,255,0.1);
+}
+
+/* Media queries para dispositivos móviles */
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: block;
+    }
+    
+    .wraper {
+        width: 95vw;
+        min-height: auto;
+    }
+    
+    .play-board {
+        max-height: 50vh;
+    }
+    
+    .game-details {
+        font-size: 1rem;
+        padding: 12px 15px;
+    }
+    
+    .controls {
+        padding: 12px;
+    }
+    
+    .control-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container h1 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+    
+    .wraper {
+        width: 98vw;
+    }
+    
+    .play-board {
+        max-height: 45vh;
+    }
+    
+    .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+    
+    .game-details {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+}
+
+/* Para pantallas muy pequeñas */
+@media (max-height: 600px) {
+    .play-board {
+        max-height: 40vh;
+    }
+    
+    .game-container h1 {
+        margin-bottom: 8px;
+    }
+    
+    .controls {
+        padding: 8px;
+    }
+}
+
+/* Orientación horizontal en móvil */
+@media (orientation: landscape) and (max-width: 768px) {
+    .wraper {
+        width: 90vw;
+        max-width: 500px;
+    }
+    
+    .play-board {
+        max-height: 60vh;
+    }
+    
+    .mobile-controls {
+        margin-top: 10px;
+    }
+    
+    .control-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
 }
